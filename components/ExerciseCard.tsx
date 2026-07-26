@@ -38,55 +38,75 @@ export const ExerciseCard = ({
       activeOpacity={0.8}
       style={styles.exerciseCard}
       onPress={() => router.push(`exercise/${exercise.id}` as Href)}
+      disabled={isPerfect}
     >
       <View style={[styles.cardAccentBar, { backgroundColor: accentColor }]} />
 
-      {/* Exercise Icon */}
-      <View
-        style={[styles.iconWrapper, { backgroundColor: `${accentColor}12` }]}
-      >
-        <MaterialCommunityIcons
-          name={iconName as any}
-          size={24}
-          color={accentColor}
-        />
-        {isPerfect && (
-          <View style={styles.successCheckDot}>
-            <Ionicons name="checkmark-circle" size={16} color="#4CAF50" />
-          </View>
-        )}
-      </View>
+      {/* Main Content Area */}
+      <View style={styles.cardMainContent}>
+        {/* Exercise Icon */}
+        <View
+          style={[styles.iconWrapper, { backgroundColor: `${accentColor}12` }]}
+        >
+          <MaterialCommunityIcons
+            name={iconName as any}
+            size={24}
+            color={accentColor}
+          />
+          {isPerfect && (
+            <View style={styles.successCheckDot}>
+              <Ionicons name="checkmark-circle" size={16} color="#4CAF50" />
+            </View>
+          )}
+        </View>
 
-      {/* Card Body */}
-      <View style={styles.cardInfoBody}>
-        <Text style={styles.cardTopicTitle} numberOfLines={1}>
-          {exercise.topic}
-        </Text>
-        <View style={styles.metadataRow}>
-          <Text
-            style={[styles.metaLabel, isPerfect && styles.metaLabelCompleted]}
-          >
-            {isPerfect ? "Completado" : exercise.difficulty}
+        {/* Card Body */}
+        <View style={styles.cardInfoBody}>
+          <Text style={styles.cardTopicTitle} numberOfLines={1}>
+            {exercise.topic}
           </Text>
-          <View style={styles.bulletSeparator} />
-          <Text style={styles.metaLabel}>
-            {exercise.questions || 0} preguntas
-          </Text>
+          <View style={styles.metadataRow}>
+            <Text
+              style={[styles.metaLabel, isPerfect && styles.metaLabelCompleted]}
+            >
+              {isPerfect ? "Completado" : exercise.difficulty}
+            </Text>
+            <View style={styles.bulletSeparator} />
+            <Text style={styles.metaLabel}>
+              {exercise.questions || 0} preguntas
+            </Text>
+          </View>
         </View>
       </View>
+
+      {/* Progress bar */}
+
+      {!isPerfect && (
+        <View
+          style={{
+            height: 3,
+            width: `${Math.min(Math.max(userScore || 0, 0), 100)}%`,
+            backgroundColor: badgeStyle?.bg || accentColor,
+          }}
+        />
+      )}
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   exerciseCard: {
-    flexDirection: "row",
+    flexDirection: "column",
     backgroundColor: "#edf2f8d1",
     borderRadius: 16,
-    padding: 14,
-    alignItems: "center",
+    padding: 0,
     position: "relative",
     overflow: "hidden",
+  },
+  cardMainContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 14,
   },
   cardAccentBar: {
     position: "absolute",
