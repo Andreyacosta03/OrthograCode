@@ -2,7 +2,7 @@ import {
   getScoreBadgeStyles,
   moduleColors,
   moduleIcons,
-} from "@/utils/homeHelpers";
+} from "@/utils/indexStyles";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Href, useRouter } from "expo-router";
 import React from "react";
