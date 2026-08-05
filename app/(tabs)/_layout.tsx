@@ -42,7 +42,7 @@ export default function TabLayout() {
 
         {/* Progress / Reports Tab */}
         <Tabs.Screen
-          name="reports"
+          name="progress"
           options={{
             title: "Progreso",
             tabBarIcon: ({ color }) => (
